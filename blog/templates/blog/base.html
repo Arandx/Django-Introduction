@@ -20,6 +20,23 @@
                 <a href="{% url 'post_draft_list' %}" class="top-menu">
                     {% include './icons/pencil-square.svg'%}
                 </a>
+                <div id="logout" class="top-menu d-flex align-items-center gap-0.5rem">
+                    <p id="logout" class="top-menu">
+                        Hello {{ user.username }} 
+                        <small>
+                            <form method="post" action="{% url 'logout' %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-link p-0 m-0 align-baseline">
+                                    (Log out)</button>
+                            </form>
+                        </small>
+                    </p>
+                </div>
+            {% else %}
+                <a href="{% url 'login' %}" class="top-menu">
+                    {% include './icons/lock-fill.svg' %}
+                </a>
+
             {% endif %}
             <h1><a href="/">Carlos blog</a></h1>
         </div>
@@ -28,8 +45,8 @@
     <main class="container">
         <div class="row">
             <div class="col">
-            {% block content %}
-            {% endblock %}
+                {% block content %}
+                {% endblock %}
             </div>
         </div>
     </main>
